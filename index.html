@@ -15,22 +15,14 @@
     --accento: #8a2d5c;
     --accento-testo: #ffffff;
     --bordo: #a77e8e;
+    color-scheme: light;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --sfondo: #1b1118; --carta: #2a1a24; --testo: #f6e9ee;
-      --testo-soft: #bfa3af; --accento: #e58ab5; --accento-testo: #2a1620; --bordo: #7b6370;
-    }
-  }
-  :root[data-theme="dark"] {
-    --sfondo: #1b1118; --carta: #2a1a24; --testo: #f6e9ee;
-    --testo-soft: #bfa3af; --accento: #e58ab5; --accento-testo: #2a1620; --bordo: #7b6370;
-  }
 
   * { box-sizing: border-box; }
+  html { scroll-padding-top: 90px; }
   body {
     margin: 0; background: var(--sfondo); color: var(--testo);
     font-family: "DM Sans", system-ui, sans-serif; line-height: 1.5;
@@ -38,7 +30,7 @@
   main { max-width: 920px; margin: 0 auto; padding: 24px 18px 112px; }
   .site-header { max-width: 920px; margin: 0 auto; padding: 18px 18px 0; }
   .site-brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--accento); font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem; text-decoration: none; }
-  .site-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; padding: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; }
+  .site-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; display: grid; width: min(884px, calc(100% - 36px)); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 auto; padding: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; box-shadow: 0 4px 14px rgba(47,21,33,.12); }
   .site-nav a { display: grid; min-height: 44px; place-items: center; padding: 7px 10px; color: var(--testo); border-radius: 10px; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none; }
   .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accento-testo); background: var(--accento); }
   .home-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; overflow: hidden; margin: 24px 0; padding: clamp(24px, 6vw, 52px); background: linear-gradient(140deg, var(--carta), var(--sfondo)); border: 1px solid var(--bordo); border-radius: 24px; }
@@ -372,15 +364,15 @@
 <a class="salta-contenuto" href="#contenuto-principale">Salta al contenuto principale</a>
 <header class="site-header">
   <a class="site-brand" href="#inizio"><span aria-hidden="true">✦</span> Make-up, a modo tuo</a>
-  <nav class="site-nav" aria-label="Navigazione principale">
-    <a href="#inizio" aria-current="page">Home</a>
-    <a href="#quiz" data-nav-quiz>Quiz</a>
-    <a href="#makeup-artiste">Make-up artist</a>
-    <a href="#look-preferiti">I miei look preferiti</a>
-    <a href="#glossario">Glossario</a>
-    <a href="#faq">FAQ</a>
-  </nav>
 </header>
+<nav class="site-nav" aria-label="Navigazione principale">
+  <a href="#inizio" aria-current="page">Home</a>
+  <a href="#quiz" data-nav-quiz>Quiz</a>
+  <a href="#makeup-artiste">Make-up artist</a>
+  <a href="#look-preferiti">I miei look preferiti</a>
+  <a href="#glossario">Glossario</a>
+  <a href="#faq">FAQ</a>
+</nav>
 <main id="contenuto-principale" tabindex="-1">
 
   <!-- Schermata 1: inizio -->
