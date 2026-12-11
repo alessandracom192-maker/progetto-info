@@ -29,10 +29,18 @@
   }
   main { max-width: 920px; margin: 0 auto; padding: 24px 18px 112px; }
   .site-header { max-width: 920px; margin: 0 auto; padding: 18px 18px 0; }
-  .site-brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--accento); font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem; text-decoration: none; }
-  .site-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; display: grid; width: min(884px, calc(100% - 36px)); grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 auto; padding: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; box-shadow: 0 4px 14px rgba(47,21,33,.12); }
+  .site-brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; color: var(--accento); font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.55rem, 4vw, 1.8rem); text-decoration: none; }
+  .site-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; display: grid; width: min(884px, calc(100% - 36px)); grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 0 auto; padding: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; box-shadow: 0 4px 14px rgba(47,21,33,.12); }
   .site-nav a { display: grid; min-height: 44px; place-items: center; padding: 7px 10px; color: var(--testo); border-radius: 10px; font-size: .9rem; font-weight: 700; text-align: center; text-decoration: none; }
   .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--accento-testo); background: var(--accento); }
+  .account-menu { position: relative; grid-column: 7; }
+  .account-menu summary { display: grid; min-width: 44px; min-height: 44px; place-items: center; padding: 7px 10px; color: var(--testo); border-radius: 10px; cursor: pointer; list-style: none; }
+  .account-menu summary::-webkit-details-marker { display: none; }
+  .account-menu summary::after { content: ""; }
+  .account-menu summary svg { width: 23px; height: 23px; }
+  .account-menu[open] summary, .account-menu summary:hover { color: var(--accento-testo); background: var(--accento); }
+  .account-menu-links { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; min-width: 190px; padding: 6px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 12px; box-shadow: 0 6px 18px rgba(47,21,33,.18); }
+  .site-nav .account-menu .account-menu-links a { display: block; min-height: 44px; padding: 10px 12px; text-align: left; }
   .home-hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; overflow: hidden; margin: 24px 0; padding: clamp(24px, 6vw, 52px); background: linear-gradient(140deg, var(--carta), var(--sfondo)); border: 1px solid var(--bordo); border-radius: 24px; }
   .home-hero-copy { min-width: 0; max-width: 620px; }
   .home-hero h1 { max-width: 620px; font-size: clamp(2.2rem, 6vw, 3.5rem); }
@@ -62,6 +70,17 @@
   .preferiti-vuoto p { margin: 0 0 12px; }
   .preferiti-vuoto a { color: var(--accento); font-weight: 700; }
   .preferiti-griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .account-panel { margin: 16px 0; padding: 20px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; }
+  .account-panel h3 { margin-top: 0; }
+  .account-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .account-forms form { display: grid; align-content: start; gap: 8px; }
+  .account-forms label { margin: 0; }
+  .account-forms input { font-size: 16px; }
+  .account-notice { color: var(--testo-soft); font-size: .9rem; }
+  .account-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+  .account-list li { padding: 12px; background: var(--sfondo); border: 1px solid var(--bordo); border-radius: 12px; }
+  .account-list p { margin: 3px 0 0; }
+  .account-error { min-height: 1.5em; color: var(--accento); font-weight: 700; }
   .look-card { position: relative; min-width: 0; overflow: hidden; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; }
   .look-card .foto { margin: 0; border-radius: 0; }
   .look-card-copy { padding: 12px; }
@@ -115,7 +134,7 @@
     transform: translateY(-160%);
   }
   .salta-contenuto:focus { outline: 3px solid var(--accento); outline-offset: 3px; transform: translateY(0); }
-  :where(a, button, input, textarea, select):focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
+  :where(a, button, input, textarea, select, summary):focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
   :focus { scroll-margin-block: 1rem; }
   .guida { margin: 18px 0; padding: 16px; background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 14px; }
   .guida p:last-child { margin-bottom: 0; }
@@ -327,6 +346,7 @@
   }
   @media (max-width: 700px) {
     .site-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .account-menu { grid-column: 3; grid-row: 3; }
     .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .glossario-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -351,7 +371,7 @@
     }
   }
   @media (forced-colors: active) {
-    :where(a, button, input, textarea, select):focus-visible,
+    :where(a, button, input, textarea, select, summary):focus-visible,
     .comparatore:focus-within { outline-color: Highlight; }
     button[aria-pressed="true"] { border: 2px solid Highlight; }
     .salta-contenuto { color: Canvas; background: CanvasText; }
@@ -372,6 +392,17 @@
   <a href="#look-preferiti">I miei look preferiti</a>
   <a href="#glossario">Glossario</a>
   <a href="#faq">FAQ</a>
+  <details class="account-menu">
+    <summary aria-label="Apri il menu del profilo personale">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 20c.7-3.5 3.2-5.5 7-5.5s6.3 2 7 5.5"/>
+      </svg>
+    </summary>
+    <div class="account-menu-links">
+      <a href="#account">Il mio account</a>
+    </div>
+  </details>
 </nav>
 <main id="contenuto-principale" tabindex="-1">
 
@@ -474,6 +505,53 @@
       <div class="preferiti-griglia" id="elenco-preferiti"></div>
     </section>
 
+    <section class="home-block nascosto" id="account" aria-labelledby="titolo-account" tabindex="-1">
+      <div class="section-heading">
+        <div><p class="home-kicker">La tua area personale</p><h2 id="titolo-account">Il mio account</h2></div>
+      </div>
+      <div id="account-access" class="account-panel">
+        <p>Registra il tuo profilo su questo dispositivo per raccogliere preferiti, date delle richieste e recensioni personali.</p>
+        <p class="account-notice">Account dimostrativo: i dati restano in questo browser e non sono protetti da password, inviati a un server o sincronizzati con altri dispositivi. Non inserire dati sensibili.</p>
+        <div class="account-forms">
+          <form id="account-register-form">
+            <h3>Crea un profilo</h3>
+            <label for="account-register-name">Nome e cognome *</label>
+            <input id="account-register-name" name="name" autocomplete="name" required maxlength="120">
+            <label for="account-register-email">Email *</label>
+            <input id="account-register-email" name="email" type="email" autocomplete="email" required maxlength="160">
+            <button type="submit" class="primario">Crea account locale</button>
+          </form>
+          <form id="account-login-form">
+            <h3>Apri un profilo esistente</h3>
+            <label for="account-login-email">Email usata per la registrazione *</label>
+            <input id="account-login-email" name="email" type="email" autocomplete="email" required maxlength="160">
+            <button type="submit">Apri profilo su questo dispositivo</button>
+          </form>
+        </div>
+      </div>
+      <div id="account-content" hidden>
+        <div class="account-panel">
+          <p id="account-greeting" aria-live="polite"></p>
+          <p class="account-notice">Questo profilo è salvato solo nel browser corrente. Le richieste di appuntamento del prototipo non vengono inviate né confermate dalla professionista.</p>
+          <button type="button" id="account-logout">Esci dal profilo</button>
+        </div>
+        <section class="account-panel" aria-labelledby="account-favorites-title">
+          <h3 id="account-favorites-title">I miei look preferiti</h3>
+          <div class="preferiti-griglia" id="account-favorites"></div>
+        </section>
+        <section class="account-panel" aria-labelledby="account-appointments-title">
+          <h3 id="account-appointments-title">Date delle richieste</h3>
+          <p class="account-notice">Qui trovi le date inserite nelle richieste dimostrative completate con questo profilo.</p>
+          <ul class="account-list" id="account-appointments"></ul>
+        </section>
+        <section class="account-panel" aria-labelledby="account-reviews-title">
+          <h3 id="account-reviews-title">Le mie recensioni</h3>
+          <ul class="account-list" id="account-reviews"></ul>
+        </section>
+      </div>
+      <p class="account-error" id="account-status" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="home-block nascosto" id="glossario" aria-labelledby="titolo-glossario" tabindex="-1">
       <div class="section-heading">
         <div><p class="home-kicker">Parole e tecniche</p><h2 id="titolo-glossario" tabindex="-1">Glossario del make-up</h2></div>
@@ -542,10 +620,12 @@
       <p class="chat-questions-label" id="chat-questions-label">Domande frequenti</p>
       <p id="chat-support-hours">Assistenza aperta tutti i giorni fino alle 18:00.</p>
       <form class="chat-contact-form" id="chat-contact-form" hidden>
-        <p id="chat-contact-instructions">Lascia il tuo numero di cellulare per chiedere di essere ricontattato.</p>
-        <label for="chat-contact-phone">Numero di cellulare *</label>
-        <input id="chat-contact-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required minlength="8" maxlength="20" pattern="[0-9+(). -]{8,20}" aria-describedby="chat-support-hours chat-contact-instructions" title="Inserisci un numero di cellulare valido">
-        <button class="chat-question" type="submit">Richiedi di essere contattato</button>
+        <p id="chat-contact-instructions">Inserisci nome e cognome per consentire all’operatore di rivolgersi a te correttamente.</p>
+        <label for="chat-contact-first-name">Nome *</label>
+        <input id="chat-contact-first-name" name="nome" type="text" autocomplete="given-name" required maxlength="80" aria-describedby="chat-support-hours chat-contact-instructions">
+        <label for="chat-contact-last-name">Cognome *</label>
+        <input id="chat-contact-last-name" name="cognome" type="text" autocomplete="family-name" required maxlength="80" aria-describedby="chat-support-hours chat-contact-instructions">
+        <button class="chat-question" type="submit">Richiedi assistenza in chat</button>
       </form>
       <p id="chat-contact-status" role="status" aria-live="polite"></p>
       <button class="chat-question" id="chat-back-questions" type="button" hidden>Torna alle domande frequenti</button>
@@ -679,8 +759,44 @@
   let aggiornaGalleriaVisibile = null;
   let vaiAlTermineGlossario = null;
   let ritornoDaGlossarioTermine = null;
+  const CHIAVE_ACCOUNT = "makeup-accounti-v1";
+  let erroreAccount = "";
+  let archivioAccount = leggiArchivioAccount();
+  let emailAccountAttivo = archivioAccount.activeEmail;
+
+  function leggiArchivioAccount() {
+    try {
+      const archivio = JSON.parse(localStorage.getItem(CHIAVE_ACCOUNT) || "{\"activeEmail\":null,\"accounts\":{}}");
+      if (!archivio || typeof archivio !== "object" || !archivio.accounts || typeof archivio.accounts !== "object") {
+        throw new Error("Formato non valido");
+      }
+      return archivio;
+    } catch (errore) {
+      erroreAccount = "Impossibile leggere i profili salvati in questo browser.";
+      return { activeEmail: null, accounts: {} };
+    }
+  }
+
+  function salvaArchivioAccount(nuovoArchivio) {
+    try {
+      localStorage.setItem(CHIAVE_ACCOUNT, JSON.stringify(nuovoArchivio));
+      archivioAccount = nuovoArchivio;
+      emailAccountAttivo = nuovoArchivio.activeEmail;
+      erroreAccount = "";
+      return true;
+    } catch (errore) {
+      erroreAccount = "Non è stato possibile salvare il profilo. Controlla lo spazio disponibile e le impostazioni del browser.";
+      return false;
+    }
+  }
+
+  function accountCorrente() {
+    return emailAccountAttivo ? archivioAccount.accounts[emailAccountAttivo] || null : null;
+  }
 
   function leggiPreferiti() {
+    const account = accountCorrente();
+    if (account && Array.isArray(account.favorites)) return account.favorites.filter((id) => typeof id === "string");
     try {
       const salvati = JSON.parse(localStorage.getItem("look-preferiti-makeup") || "[]");
       if (!Array.isArray(salvati)) throw new Error("Formato non valido");
@@ -693,6 +809,14 @@
   let lookPreferiti = leggiPreferiti();
 
   function salvaPreferiti(nuoviPreferiti) {
+    const account = accountCorrente();
+    if (account) {
+      const nuoviAccount = { ...archivioAccount.accounts, [emailAccountAttivo]: { ...account, favorites: nuoviPreferiti } };
+      if (!salvaArchivioAccount({ ...archivioAccount, accounts: nuoviAccount })) return false;
+      lookPreferiti = nuoviPreferiti;
+      erroreLetturaPreferiti = "";
+      return true;
+    }
     try {
       localStorage.setItem("look-preferiti-makeup", JSON.stringify(nuoviPreferiti));
       lookPreferiti = nuoviPreferiti;
@@ -772,6 +896,106 @@
     return segnaposto;
   }
 
+  function aggiornaAccount() {
+    const account = accountCorrente();
+    $("account-access").hidden = Boolean(account);
+    $("account-content").hidden = !account;
+    $("account-status").textContent = erroreAccount;
+    if (!account) return;
+    $("account-greeting").textContent = "Ciao " + account.name + " · " + account.email;
+
+    const preferiti = $("account-favorites");
+    preferiti.replaceChildren();
+    const raccolta = (account.favorites || []).map(dettaglioLook).filter(Boolean);
+    if (!raccolta.length) {
+      const vuoto = document.createElement("p");
+      vuoto.textContent = "Non hai ancora salvato look preferiti.";
+      preferiti.appendChild(vuoto);
+    }
+    raccolta.forEach(({ artista, look, id }) => {
+      const scheda = document.createElement("article");
+      scheda.className = "look-card";
+      scheda.appendChild(creaFotoLook(look, artista));
+      const copia = document.createElement("div");
+      copia.className = "look-card-copy";
+      const titolo = document.createElement("h4");
+      titolo.textContent = look[0];
+      const descrizione = document.createElement("p");
+      descrizione.textContent = "Portfolio di " + artista.nome;
+      copia.append(titolo, descrizione);
+      const rimuovi = document.createElement("button");
+      rimuovi.type = "button";
+      rimuovi.className = "preferito";
+      rimuovi.textContent = "♥ Rimuovi";
+      rimuovi.setAttribute("aria-label", "Rimuovi " + look[0] + " dai look preferiti");
+      rimuovi.onclick = () => {
+        modificaPreferito(id, false);
+        aggiornaAccount();
+      };
+      scheda.append(copia, rimuovi);
+      preferiti.appendChild(scheda);
+    });
+
+    const appuntamenti = $("account-appointments");
+    appuntamenti.replaceChildren();
+    const dateRichieste = [...(account.appointments || [])].sort((a, b) => b.date.localeCompare(a.date));
+    if (!dateRichieste.length) {
+      const vuoto = document.createElement("li");
+      vuoto.textContent = "Non risultano richieste di appuntamento completate con questo profilo.";
+      appuntamenti.appendChild(vuoto);
+    }
+    dateRichieste.forEach((richiesta) => {
+      const voce = document.createElement("li");
+      const titolo = document.createElement("strong");
+      titolo.textContent = dataRecensione(richiesta.date) + " · " + richiesta.artista;
+      const dettagli = document.createElement("p");
+      dettagli.textContent = "Richiesta dimostrativa · " + richiesta.totale;
+      voce.append(titolo, dettagli);
+      appuntamenti.appendChild(voce);
+    });
+
+    const recensioni = $("account-reviews");
+    recensioni.replaceChildren();
+    if (!(account.reviews || []).length) {
+      const vuoto = document.createElement("li");
+      vuoto.textContent = "Non hai ancora pubblicato recensioni con questo profilo.";
+      recensioni.appendChild(vuoto);
+    }
+    (account.reviews || []).forEach((recensione) => {
+      const voce = document.createElement("li");
+      const titolo = document.createElement("strong");
+      titolo.textContent = recensione.artista + " · " + recensione.stelle + (recensione.stelle === 1 ? " stella" : " stelle");
+      const dettagli = document.createElement("p");
+      dettagli.textContent = recensione.servizio + " · " + dataRecensione(recensione.data);
+      const testo = document.createElement("p");
+      testo.textContent = recensione.testo;
+      voce.append(titolo, dettagli, testo);
+      recensioni.appendChild(voce);
+    });
+  }
+
+  function salvaRecensioneAccount(recensione, artista) {
+    const account = accountCorrente();
+    if (!account) return false;
+    const nuovaRecensione = { ...recensione, artista: artista.nome, artistaId: artista.id };
+    const nuoviAccount = {
+      ...archivioAccount.accounts,
+      [emailAccountAttivo]: { ...account, reviews: [nuovaRecensione, ...(account.reviews || [])] }
+    };
+    return salvaArchivioAccount({ ...archivioAccount, accounts: nuoviAccount });
+  }
+
+  function salvaRichiestaAccount(artista, data, totale) {
+    const account = accountCorrente();
+    if (!account) return false;
+    const richiesta = { date: data, artista: artista.nome, totale: "€" + totale, createdAt: new Date().toISOString() };
+    const nuoviAccount = {
+      ...archivioAccount.accounts,
+      [emailAccountAttivo]: { ...account, appointments: [richiesta, ...(account.appointments || [])] }
+    };
+    return salvaArchivioAccount({ ...archivioAccount, accounts: nuoviAccount });
+  }
+
   function aggiornaPreferiti() {
     const elenco = $("elenco-preferiti");
     const raccolta = lookPreferiti.map(dettaglioLook).filter(Boolean);
@@ -817,9 +1041,10 @@
       : "“" + dettaglio.look[0] + "” è stato rimosso dai tuoi look preferiti.";
     const filtroAttivo = document.querySelector(".filtri .chip.attivo");
     if ($("galleria") && aggiornaGalleriaVisibile) aggiornaGalleriaVisibile(filtroAttivo ? filtroAttivo.dataset.filtro : "tutti");
+    if (!$("account-content").hidden) aggiornaAccount();
   }
 
-  const sezioniNavigabili = ["inizio", "quiz", "makeup-artiste", "look-preferiti", "glossario", "faq"];
+  const sezioniNavigabili = ["inizio", "quiz", "makeup-artiste", "look-preferiti", "account", "glossario", "faq"];
 
   function gestisciNavigazione(evento) {
     const collegamento = evento.target.closest('a[href^="#"]');
@@ -828,6 +1053,10 @@
     if (!sezioniNavigabili.includes(destinazioneId)) return;
     const destinazione = $(destinazioneId);
     evento.preventDefault();
+    if (collegamento.closest(".site-nav")) {
+      const menuAccount = document.querySelector(".account-menu");
+      if (menuAccount) menuAccount.open = false;
+    }
     if (destinazioneId === "glossario" && vaiAlTermineGlossario) {
       vaiAlTermineGlossario(null);
       return;
@@ -912,11 +1141,12 @@
 
   /* Mostra una schermata e nasconde le altre */
   function mostra(id) {
-    ["inizio", "quiz", "risultato", "makeup-artiste", "look-preferiti", "glossario", "faq"].forEach((s) => $(s).classList.add("nascosto"));
+    ["inizio", "quiz", "risultato", "makeup-artiste", "look-preferiti", "account", "glossario", "faq"].forEach((s) => $(s).classList.add("nascosto"));
     const schermata = $(id);
     schermata.classList.remove("nascosto");
     animaIngresso(schermata);
     if (sezioniNavigabili.includes(id)) aggiornaNavCorrente(id);
+    if (id === "account") aggiornaAccount();
   }
 
   function animaIngresso(elemento) {
@@ -1351,11 +1581,15 @@
       }
       recensioniUtente = [nuovaRecensione, ...recensioniUtente];
       elencoRecensioni.unshift(nuovaRecensione);
+      const recensioneAssociata = salvaRecensioneAccount(nuovaRecensione, prima);
       $("form-recensione").reset();
       stelleScelte = 0;
       aggiornaStelle();
       disegnaRecensioni(elencoRecensioni, avvisoArchivio);
-      $("stato-recensione").textContent = "La recensione è stata pubblicata.";
+      $("stato-recensione").textContent = recensioneAssociata
+        ? "La recensione è stata pubblicata e aggiunta al tuo account."
+        : "La recensione è stata pubblicata.";
+      if (recensioneAssociata) aggiornaAccount();
     };
 
     // --- Modulo preventivo simulato ---
@@ -1398,8 +1632,13 @@
     };
     $("form-preventivo").onsubmit = (e) => {
       e.preventDefault(); // blocca l’invio vero: è solo una simulazione
+      const dataRichiesta = $("campo-data").value;
+      const totaleRichiesta = aggiornaTotale();
+      const appuntamentoSalvato = salvaRichiestaAccount(prima, dataRichiesta, totaleRichiesta);
       $("conferma-testo").textContent =
-        `Grazie ${$("campo-nome").value} ${$("campo-cognome").value}, hai completato la richiesta per ${prima.nome}.`;
+        `Grazie ${$("campo-nome").value} ${$("campo-cognome").value}, hai completato la richiesta dimostrativa per ${prima.nome}` +
+        (appuntamentoSalvato ? ". La data è stata salvata nel tuo account." : accountCorrente() ? ". Non è stato possibile salvare la data nel tuo account." : ". Per ritrovare la data nel tuo account, accedi prima di completare una richiesta.");
+      if (appuntamentoSalvato) aggiornaAccount();
       $("modulo").classList.add("nascosto");
       $("conferma").classList.remove("nascosto");
       $("conferma").querySelector("h2").setAttribute("tabindex", "-1");
@@ -1567,8 +1806,58 @@
   }
 
   $("btn-start").onclick = inizia;
+  $("account-register-form").onsubmit = (evento) => {
+    evento.preventDefault();
+    const nome = $("account-register-name").value.trim();
+    const email = $("account-register-email").value.trim().toLocaleLowerCase("it");
+    if (!nome || !email) return;
+    if (archivioAccount.accounts[email]) {
+      $("account-status").textContent = "Esiste già un profilo con questa email su questo browser. Usa il modulo per aprirlo.";
+      $("account-login-email").value = email;
+      $("account-login-email").focus();
+      return;
+    }
+    const profilo = { name: nome, email, favorites: [...lookPreferiti], appointments: [], reviews: [], createdAt: new Date().toISOString() };
+    const nuoviAccount = { ...archivioAccount.accounts, [email]: profilo };
+    if (!salvaArchivioAccount({ ...archivioAccount, activeEmail: email, accounts: nuoviAccount })) {
+      $("account-status").textContent = erroreAccount;
+      return;
+    }
+    lookPreferiti = profilo.favorites;
+    aggiornaPreferiti();
+    aggiornaAccount();
+    $("account-status").textContent = "Profilo creato e aperto su questo browser.";
+  };
+  $("account-login-form").onsubmit = (evento) => {
+    evento.preventDefault();
+    const email = $("account-login-email").value.trim().toLocaleLowerCase("it");
+    const profilo = archivioAccount.accounts[email];
+    if (!profilo) {
+      $("account-status").textContent = "Non trovo un profilo con questa email su questo browser. Puoi crearne uno qui.";
+      return;
+    }
+    if (!salvaArchivioAccount({ ...archivioAccount, activeEmail: email })) {
+      $("account-status").textContent = erroreAccount;
+      return;
+    }
+    lookPreferiti = Array.isArray(profilo.favorites) ? profilo.favorites : [];
+    aggiornaPreferiti();
+    aggiornaAccount();
+    $("account-status").textContent = "Profilo aperto.";
+  };
+  $("account-logout").onclick = () => {
+    if (!salvaArchivioAccount({ ...archivioAccount, activeEmail: null })) {
+      $("account-status").textContent = erroreAccount;
+      return;
+    }
+    lookPreferiti = leggiPreferiti();
+    aggiornaPreferiti();
+    aggiornaAccount();
+    $("account-status").textContent = "Hai chiuso il profilo su questo browser.";
+  };
   disegnaVetrina();
   aggiornaPreferiti();
+  aggiornaAccount();
   inizializzaGlossario();
 
   /* ===== 6. CHAT ASSISTENZA: risposte dimostrative ===== */
@@ -1671,7 +1960,7 @@
     $("chat-contact-status").textContent = "";
     $("chat-contact-form").hidden = false;
     $("chat-back-questions").hidden = false;
-    $("chat-contact-phone").focus();
+    $("chat-contact-first-name").focus();
     chatAgentButton.hidden = true;
     chatQuestionButtons.forEach((elemento) => { elemento.hidden = true; });
   };
