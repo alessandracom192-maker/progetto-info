@@ -75,6 +75,12 @@
   .look-card-copy { padding: 12px; }
   .look-card-copy h3 { margin: 0 0 4px; font-family: "DM Serif Display", Georgia, serif; font-size: 1.12rem; font-weight: 400; }
   .look-card-copy p { margin: 0; font-size: .88rem; }
+  .look-techniques { display: grid; gap: 7px; padding: 0 12px 12px; }
+  .look-techniques h4 { margin: 0; color: var(--testo); font-size: .88rem; }
+  .look-technique-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; color: var(--testo-soft); font-size: .82rem; text-decoration: none; }
+  .look-technique-link strong { color: var(--accento); text-decoration: underline; text-underline-offset: 2px; }
+  .look-technique-link:hover strong { text-decoration-thickness: 2px; }
+  .look-techniques a:focus-visible, .glossario-look-links button:focus-visible, .glossario-nav-context button:focus-visible, .glossario-nav-context a:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
   button.preferito { position: absolute; top: 10px; right: 10px; z-index: 1; display: inline-flex; width: auto; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 6px; padding: 8px 11px; margin: 0; color: var(--testo); background: var(--carta); border: 1px solid var(--bordo); border-radius: 24px; box-shadow: 0 2px 10px rgba(47,21,33,.14); font-weight: 700; }
   button.preferito[aria-pressed="true"] { color: var(--accento-testo); background: var(--accento); border-color: var(--accento); }
   .glossario-tools { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 12px; align-items: end; margin: 16px 0; }
@@ -84,16 +90,32 @@
   .glossario-griglia { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .glossario-card { min-width: 0; padding: 16px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; }
   .glossario-icona { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 10px; background: var(--sfondo); border-radius: 14px; font-size: 1.4rem; }
-  .glossario-card h3 { margin: 0 0 6px; font-family: "DM Serif Display", Georgia, serif; font-size: 1.2rem; font-weight: 400; }
+  .glossario-card h4 { margin: 0 0 6px; font-family: "DM Serif Display", Georgia, serif; font-size: 1.2rem; font-weight: 400; }
   .glossario-card p { margin: 0 0 8px; font-size: .9rem; }
   .glossario-card p:last-child { margin-bottom: 0; }
   .glossario-card strong { color: var(--testo); }
+  .glossario-categoria { display: inline-block; margin-bottom: 8px; padding: 3px 9px; color: var(--testo); background: var(--sfondo); border: 1px solid var(--bordo); border-radius: 12px; font-size: .78rem; font-weight: 700; }
+  .glossario-gruppo { grid-column: 1 / -1; margin: 12px 0 0; padding-bottom: 7px; border-bottom: 1px solid var(--bordo); font-family: "DM Serif Display", Georgia, serif; font-size: 1.3rem; font-weight: 400; }
+  .glossario-card[tabindex="-1"]:focus { outline: 3px solid var(--accento); outline-offset: 3px; }
+  .glossario-look-links { display: grid; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--bordo); }
+  .glossario-look-links h4 { margin: 0; font-size: .86rem; }
+  .glossario-look-links button { width: auto; min-height: 36px; margin: 0; padding: 6px 10px; border-radius: 10px; font-size: .82rem; }
+  .approfondimento-look { margin: 18px 0; padding: 16px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 16px; }
+  .approfondimento-look h2 { margin: 0 0 6px; font-size: 1.15rem; }
+  .approfondimento-look p { margin: 0 0 10px; }
+  .glossario-nav-context { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+  .glossario-nav-context button, .glossario-nav-context a { width: auto; min-height: 40px; margin: 0; padding: 8px 12px; border-radius: 12px; color: var(--accento); background: var(--carta); border: 1px solid var(--bordo); font: inherit; font-size: .88rem; font-weight: 700; text-decoration: none; }
+  .glossario-nav-context button[hidden] { display: none; }
   .glossario-vuoto { grid-column: 1 / -1; }
   .faq-list { display: grid; gap: 10px; }
   .faq-list details { padding: 16px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 14px; }
   .faq-list summary { min-height: 24px; color: var(--testo); font-weight: 700; cursor: pointer; }
   .faq-list p { margin: 10px 0 0; }
   .site-footer { max-width: 920px; margin: 0 auto; padding: 0 18px 28px; color: var(--testo-soft); text-align: center; }
+  @media (max-width: 700px) {
+    .glossario-tools { grid-template-columns: 1fr; }
+    .glossario-griglia { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  }
   .site-footer p { margin: 0; }
   .salta-contenuto {
     position: absolute; z-index: 30; top: 8px; left: 8px; padding: 10px 14px;
@@ -462,17 +484,23 @@
 
     <section class="home-block nascosto" id="glossario" aria-labelledby="titolo-glossario" tabindex="-1">
       <div class="section-heading">
-        <div><p class="home-kicker">Parole e tecniche</p><h2 id="titolo-glossario">Glossario del make-up</h2></div>
-        <p>Piccole guide per orientarti tra prodotti e look.</p>
+        <div><p class="home-kicker">Parole e tecniche</p><h2 id="titolo-glossario" tabindex="-1">Glossario del make-up</h2></div>
+        <p>Passa dai look alle tecniche e torna alla pratica quando vuoi.</p>
       </div>
+      <div class="glossario-nav-context" aria-label="Collegamenti di navigazione del glossario">
+        <button type="button" id="torna-contesto-glossario" hidden></button>
+        <a href="#makeup-artiste">Vai ai portfolio</a>
+        <a href="#quiz" data-nav-quiz>Fai il quiz</a>
+      </div>
+      <p class="glossario-nota">I look collegati sono esempi del portfolio; gli abbinamenti alle tecniche hanno funzione illustrativa.</p>
       <div class="glossario-tools">
         <div><label for="cerca-glossario">Cerca un termine</label><input id="cerca-glossario" type="search" placeholder="Es. eyeliner"></div>
         <div class="glossario-filtri" role="group" aria-label="Filtra il glossario per categoria">
           <button type="button" class="chip attivo" data-glossario-filtro="tutti" aria-pressed="true">Tutti</button>
-          <button type="button" class="chip" data-glossario-filtro="viso" aria-pressed="false">Viso</button>
+          <button type="button" class="chip" data-glossario-filtro="base-viso" aria-pressed="false">Base viso</button>
           <button type="button" class="chip" data-glossario-filtro="occhi" aria-pressed="false">Occhi</button>
           <button type="button" class="chip" data-glossario-filtro="labbra" aria-pressed="false">Labbra</button>
-          <button type="button" class="chip" data-glossario-filtro="prodotti" aria-pressed="false">Prodotti</button>
+          <button type="button" class="chip" data-glossario-filtro="strumenti" aria-pressed="false">Prodotti e strumenti</button>
           <button type="button" class="chip" data-glossario-filtro="tecniche" aria-pressed="false">Tecniche</button>
         </div>
       </div>
@@ -657,6 +685,8 @@
   const $ = (id) => document.getElementById(id);
   let erroreLetturaPreferiti = "";
   let aggiornaGalleriaVisibile = null;
+  let vaiAlTermineGlossario = null;
+  let ritornoDaGlossarioTermine = null;
 
   function leggiPreferiti() {
     try {
@@ -687,6 +717,51 @@
     const indiceLook = Number(indiceTesto);
     if (!artista || !Number.isInteger(indiceLook) || indiceLook < 0 || !artista.portfolio[indiceLook]) return null;
     return { artista, look: artista.portfolio[indiceLook], id };
+  }
+
+  function idElementoLook(id) {
+    return "look-" + id.replace(":", "-");
+  }
+
+  function focalizzaLook(id, schermata = "risultato") {
+    mostra(schermata);
+    requestAnimationFrame(() => {
+      const elemento = $(schermata === "look-preferiti" ? "preferito-" + idElementoLook(id) : idElementoLook(id));
+      if (!elemento) return;
+      elemento.setAttribute("tabindex", "-1");
+      elemento.focus({ preventScroll: true });
+      elemento.scrollIntoView({ block: "center" });
+    });
+  }
+
+  function creaApprofondimentoTecniche(idLook, nomeLook, azioneRitorno) {
+    const termini = terminiGlossario.filter((termine) => termine.lookIds.includes(idLook));
+    if (!termini.length) return null;
+    const sezione = document.createElement("section");
+    sezione.className = "look-techniques";
+    sezione.setAttribute("aria-label", "Tecniche e prodotti associati a " + nomeLook);
+    const titolo = document.createElement("h4");
+    titolo.textContent = "Scopri le tecniche utilizzate";
+    sezione.appendChild(titolo);
+    termini.forEach((termine) => {
+      const collegamento = document.createElement("a");
+      collegamento.className = "look-technique-link";
+      collegamento.href = "#glossario";
+      const nome = document.createElement("strong");
+      nome.textContent = termine.nome;
+      const descrizione = document.createElement("span");
+      descrizione.textContent = termine.spiegazione;
+      collegamento.append(nome, descrizione);
+      collegamento.addEventListener("click", (evento) => {
+        evento.preventDefault();
+        evento.stopPropagation();
+        if (vaiAlTermineGlossario) {
+          vaiAlTermineGlossario(termine.id, "Torna al look: " + nomeLook, azioneRitorno);
+        }
+      });
+      sezione.appendChild(collegamento);
+    });
+    return sezione;
   }
 
   function creaFotoLook(look, artista) {
@@ -721,6 +796,7 @@
       const descrizione = document.createElement("p");
       descrizione.textContent = (look[1] === "pd" ? "Confronto prima e dopo" : "Look") + " · Portfolio di " + artista.nome;
       copia.append(titolo, descrizione);
+      scheda.id = "preferito-" + idElementoLook(id);
       const rimuovi = document.createElement("button");
       rimuovi.type = "button";
       rimuovi.className = "preferito";
@@ -729,6 +805,8 @@
       rimuovi.setAttribute("aria-pressed", "true");
       rimuovi.onclick = () => modificaPreferito(id, false);
       scheda.append(copia, rimuovi);
+      const approfondimento = creaApprofondimentoTecniche(id, look[0], () => focalizzaLook(id, "look-preferiti"));
+      if (approfondimento) scheda.appendChild(approfondimento);
       elenco.appendChild(scheda);
     });
     if (erroreLetturaPreferiti) $("stato-preferiti").textContent = erroreLetturaPreferiti;
@@ -758,6 +836,11 @@
     if (!sezioniNavigabili.includes(destinazioneId)) return;
     const destinazione = $(destinazioneId);
     evento.preventDefault();
+    if (destinazioneId === "glossario" && vaiAlTermineGlossario) {
+      vaiAlTermineGlossario(null);
+      return;
+    }
+    if (destinazioneId !== "glossario") ritornoDaGlossarioTermine = null;
     if (collegamento.hasAttribute("data-nav-quiz")) {
       inizia();
       window.scrollTo(0, 0);
@@ -855,6 +938,7 @@
   // Avvia (o riavvia) il test
   function inizia() {
     indice = 0;
+    ritornoDaGlossarioTermine = null;
     punteggi = {};
     risposteDate = [];
     artiste.forEach((a) => (punteggi[a.id] = 0)); // tutti partono da 0
@@ -997,6 +1081,7 @@
 
     $("risultato").innerHTML = `
       <button type="button" class="indietro" id="btn-indietro">← Torna alle make-up artist</button>
+      ${ritornoDaGlossarioTermine ? '<button type="button" class="indietro" id="btn-torna-glossario"></button>' : ""}
       <div class="profilo">
         <div class="avatar" style="background:linear-gradient(160deg,${prima.colori[0]},${prima.colori[1]})">${prima.foto ? '<img src="' + prima.foto + '" alt="Ritratto di ' + prima.nome + '">' : '<i aria-hidden="true">' + prima.emoji + '</i>'}</div>
         <div>
@@ -1010,6 +1095,7 @@
         <div class="tags">${tag.map((t) => '<span class="tag">' + t + "</span>").join("")}</div>
       </div>
       <p>${prima.motivo}</p>
+      ${daQuiz ? '<section class="approfondimento-look" aria-labelledby="titolo-approfondimento-quiz"><h2 id="titolo-approfondimento-quiz">Approfondisci le tecniche di un look consigliato</h2><p>Esplora prodotti e tecniche associati a un look del portfolio di ' + prima.nome + '.</p><div id="tecniche-look-consigliato"></div></section>' : ""}
       <h2 style="font-size:1.2rem;margin-top:22px">Il portfolio di ${prima.nome}</h2>
       <!-- Comparatore: le immagini del prima e dopo hanno descrizioni alternative dedicate. -->
       <div class="comparatore" style="--pos:50%${prima.confronto ? ';aspect-ratio:4/5' : ''}">
@@ -1096,15 +1182,31 @@
       </div>
       <button class="primario" id="btn-rifai">Rifai il test</button>
     `;
+    if (ritornoDaGlossarioTermine) {
+      const { termineId, lookId } = ritornoDaGlossarioTermine;
+      const dettaglioRitorno = dettaglioLook(lookId);
+      const termineRitorno = terminiGlossario.find((termine) => termine.id === termineId);
+      const tornaGlossario = $("btn-torna-glossario");
+      tornaGlossario.textContent = "Torna al glossario: " + (termineRitorno ? termineRitorno.nome : "termine");
+      tornaGlossario.onclick = () => {
+        vaiAlTermineGlossario(
+          termineId,
+          dettaglioRitorno ? "Torna al look: " + dettaglioRitorno.look[0] : "Torna al portfolio",
+          () => focalizzaLook(lookId)
+        );
+      };
+    }
     $("btn-rifai").onclick = inizia;
     // Passa dall’artista consigliata all’alternativa (e viceversa)
     $("btn-indietro").onclick = () => {
+      ritornoDaGlossarioTermine = null;
       mostra("makeup-artiste");
       $("titolo-artiste").setAttribute("tabindex", "-1");
       $("titolo-artiste").focus();
     };
     if (daQuiz) {
       $("btn-altra").onclick = () => {
+        ritornoDaGlossarioTermine = null;
         mostraRisultato(quale === 0 ? 1 : 0);
       };
     } else {
@@ -1129,6 +1231,7 @@
         const idLook = prima.id + ":" + indice;
         const scheda = document.createElement("article");
         scheda.className = "look-card";
+        scheda.id = idElementoLook(idLook);
         scheda.appendChild(creaFotoLook(look, prima));
         const preferito = document.createElement("button");
         const giaSalvato = lookPreferiti.includes(idLook);
@@ -1146,6 +1249,8 @@
         descrizione.textContent = (look[1] === "pd" ? "Confronto prima e dopo" : "Look") + " · Portfolio di " + prima.nome;
         copia.append(titolo, descrizione);
         scheda.append(preferito, copia);
+        const approfondimento = creaApprofondimentoTecniche(idLook, nome, () => focalizzaLook(idLook));
+        if (approfondimento) scheda.appendChild(approfondimento);
         galleria.appendChild(scheda);
       });
     }
@@ -1162,6 +1267,12 @@
       };
     });
     disegnaGalleria("tutti");
+    if (daQuiz) {
+      const idLookConsigliato = prima.id + ":0";
+      const contenitoreTecniche = $("tecniche-look-consigliato");
+      const approfondimento = creaApprofondimentoTecniche(idLookConsigliato, prima.portfolio[0][0], () => focalizzaLook(idLookConsigliato));
+      if (approfondimento) contenitoreTecniche.appendChild(approfondimento);
+    }
     // Se l’artista non ha lavori "prima e dopo", i filtri non servono
     if (!prima.portfolio.some(([n, t]) => t === "pd")) document.querySelector(".filtri").remove();
 
@@ -1322,24 +1433,47 @@
     });
   }
 
-  const terminiGlossario = [
-    { nome: "Primer", icona: "🫧", zona: "Viso", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Prodotto applicato prima del trucco per preparare la pelle e creare una base più uniforme.", uso: "Si usa dopo la skincare e prima del fondotinta, scegliendo una formula adatta alla propria pelle." },
-    { nome: "Fondotinta", icona: "◉", zona: "Viso", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Prodotto che aiuta a uniformare il colorito dell’incarnato.", uso: "Si applica al centro del viso e si sfuma verso l’esterno, quando si desidera una base più omogenea." },
-    { nome: "Concealer / Correttore", icona: "✧", zona: "Viso", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Prodotto concentrato usato per attenuare occhiaie e piccole imperfezioni.", uso: "Si applica in piccole quantità dove serve e si sfuma delicatamente." },
-    { nome: "Contouring", icona: "◐", zona: "Viso", tipo: "Tecnica", categorie: ["viso", "tecniche"], spiegazione: "Tecnica che usa ombre e luci per definire e scolpire i lineamenti.", uso: "Si applica soprattutto sotto gli zigomi, ai lati del naso o lungo la mandibola, sfumando bene i prodotti." },
-    { nome: "Blush", icona: "●", zona: "Guance", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Prodotto che dona colore e freschezza alle guance.", uso: "Si sfuma sugli zigomi per ravvivare il viso; la posizione cambia l’effetto desiderato." },
-    { nome: "Illuminante", icona: "✦", zona: "Viso", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Prodotto luminoso che valorizza alcuni punti del viso.", uso: "Si applica con moderazione sugli zigomi, sull’arco di Cupido o dove si vuole attirare la luce." },
-    { nome: "Baking", icona: "▱", zona: "Viso", tipo: "Tecnica", categorie: ["viso", "tecniche"], spiegazione: "Tecnica di fissaggio che prevede di lasciare agire una polvere libera sopra il correttore.", uso: "Si usa per fissare alcune zone, come il contorno occhi; la polvere in eccesso si rimuove con un pennello." },
-    { nome: "Smokey Eyes", icona: "◒", zona: "Occhi", tipo: "Tecnica", categorie: ["occhi", "tecniche"], spiegazione: "Tecnica che crea un effetto intenso e sfumato sulle palpebre.", uso: "Si costruisce sovrapponendo e sfumando i colori, spesso più scuri vicino alla rima delle ciglia." },
-    { nome: "Cut Crease", icona: "⌒", zona: "Occhi", tipo: "Tecnica", categorie: ["occhi", "tecniche"], spiegazione: "Tecnica che definisce la piega della palpebra creando un contrasto tra due zone di colore.", uso: "Si usa per dare definizione allo sguardo; la linea viene tracciata e sfumata con precisione." },
-    { nome: "Eyeliner", icona: "〰", zona: "Occhi", tipo: "Prodotto", categorie: ["occhi", "prodotti"], spiegazione: "Prodotto liquido, in gel o a matita che definisce la linea degli occhi.", uso: "Si applica vicino alle ciglia per intensificare lo sguardo, con una linea sottile o più grafica." },
-    { nome: "Lip Liner", icona: "◡", zona: "Labbra", tipo: "Prodotto", categorie: ["labbra", "prodotti"], spiegazione: "Matita usata per delineare il contorno delle labbra.", uso: "Si applica seguendo il contorno naturale e può aiutare a uniformare il rossetto." },
-    { nome: "Setting Spray", icona: "💧", zona: "Viso", tipo: "Prodotto", categorie: ["viso", "prodotti"], spiegazione: "Spray nebulizzato sul viso per completare e aiutare a fissare il make-up.", uso: "Si vaporizza a distanza dopo aver terminato il trucco, seguendo le istruzioni del prodotto." }
+  const gruppiGlossario = [
+    { id: "base-viso", nome: "Base viso" },
+    { id: "occhi", nome: "Occhi" },
+    { id: "labbra", nome: "Labbra" },
+    { id: "strumenti", nome: "Prodotti e strumenti" },
+    { id: "tecniche", nome: "Tecniche" }
   ];
+  const terminiGlossario = [
+    { id: "primer", nome: "Primer", gruppo: "base-viso", icona: "🫧", zona: "Viso", tipo: "Prodotto", categorie: ["base-viso", "strumenti"], lookIds: ["sposa:0", "sposa:1", "antiage:0", "antiage:1", "naturale:0"], spiegazione: "Prodotto applicato prima del trucco per preparare la pelle e creare una base più uniforme.", uso: "Si usa dopo la skincare e prima del fondotinta, scegliendo una formula adatta alla propria pelle." },
+    { id: "fondotinta", nome: "Fondotinta", gruppo: "base-viso", icona: "◉", zona: "Viso", tipo: "Prodotto", categorie: ["base-viso", "strumenti"], lookIds: ["sposa:0", "sposa:1", "sposa:2", "antiage:0", "antiage:1", "glam:0", "naturale:0", "naturale:2"], spiegazione: "Prodotto che aiuta a uniformare il colorito dell’incarnato.", uso: "Si applica al centro del viso e si sfuma verso l’esterno, quando si desidera una base più omogenea." },
+    { id: "correttore", nome: "Concealer / Correttore", gruppo: "base-viso", icona: "✧", zona: "Viso", tipo: "Prodotto", categorie: ["base-viso", "strumenti"], lookIds: ["sposa:0", "sposa:2", "antiage:0", "glam:1", "glam:2", "naturale:1"], spiegazione: "Prodotto concentrato usato per attenuare occhiaie e piccole imperfezioni.", uso: "Si applica in piccole quantità dove serve e si sfuma delicatamente." },
+    { id: "blush", nome: "Blush", gruppo: "base-viso", icona: "●", zona: "Guance", tipo: "Prodotto", categorie: ["base-viso", "strumenti"], lookIds: ["sposa:1", "sposa:2", "antiage:1", "antiage:3", "glam:0", "naturale:0"], spiegazione: "Prodotto che dona colore e freschezza alle guance.", uso: "Si sfuma sugli zigomi per ravvivare il viso; la posizione cambia l’effetto desiderato." },
+    { id: "illuminante", nome: "Illuminante", gruppo: "base-viso", icona: "✦", zona: "Viso", tipo: "Prodotto", categorie: ["base-viso", "strumenti"], lookIds: ["sposa:1", "sposa:2", "sposa:3", "antiage:1", "antiage:2", "glam:0", "naturale:0", "naturale:2"], spiegazione: "Prodotto luminoso che valorizza alcuni punti del viso.", uso: "Si applica con moderazione sugli zigomi, sull’arco di Cupido o dove si vuole attirare la luce." },
+    { id: "smokey-eyes", nome: "Smokey Eyes", gruppo: "occhi", icona: "◒", zona: "Occhi", tipo: "Tecnica", categorie: ["occhi", "tecniche"], lookIds: ["antiage:0", "glam:1", "glam:2", "glam:3", "naturale:2"], spiegazione: "Tecnica che crea un effetto intenso e sfumato sulle palpebre.", uso: "Si costruisce sovrapponendo e sfumando i colori, spesso più scuri vicino alla rima delle ciglia." },
+    { id: "cut-crease", nome: "Cut Crease", gruppo: "occhi", icona: "⌒", zona: "Occhi", tipo: "Tecnica", categorie: ["occhi", "tecniche"], lookIds: ["antiage:2", "glam:0", "glam:1"], spiegazione: "Tecnica che definisce la piega della palpebra creando un contrasto tra due zone di colore.", uso: "Si usa per dare definizione allo sguardo; la linea viene tracciata e sfumata con precisione." },
+    { id: "eyeliner", nome: "Eyeliner", gruppo: "occhi", icona: "〰", zona: "Occhi", tipo: "Prodotto", categorie: ["occhi", "strumenti"], lookIds: ["sposa:0", "sposa:3", "antiage:2", "glam:1", "glam:2", "glam:3", "naturale:0", "naturale:1", "naturale:3"], spiegazione: "Prodotto liquido, in gel o a matita che definisce la linea degli occhi.", uso: "Si applica vicino alle ciglia per intensificare lo sguardo, con una linea sottile o più grafica." },
+    { id: "lip-liner", nome: "Lip Liner", gruppo: "labbra", icona: "◡", zona: "Labbra", tipo: "Prodotto", categorie: ["labbra", "strumenti"], lookIds: ["sposa:1", "glam:0", "glam:3", "naturale:3"], spiegazione: "Matita usata per delineare il contorno delle labbra.", uso: "Si applica seguendo il contorno naturale e può aiutare a uniformare il rossetto." },
+    { id: "setting-spray", nome: "Setting Spray", gruppo: "strumenti", icona: "💧", zona: "Viso", tipo: "Prodotto", categorie: ["strumenti"], lookIds: ["sposa:0", "sposa:3", "antiage:0", "glam:2", "naturale:0", "naturale:2"], spiegazione: "Spray nebulizzato sul viso per completare e aiutare a fissare il make-up.", uso: "Si vaporizza a distanza dopo aver terminato il trucco, seguendo le istruzioni del prodotto." },
+    { id: "contouring", nome: "Contouring", gruppo: "tecniche", icona: "◐", zona: "Viso", tipo: "Tecnica", categorie: ["base-viso", "tecniche"], lookIds: ["sposa:3", "glam:1", "glam:2", "glam:3", "naturale:1"], spiegazione: "Tecnica che usa ombre e luci per definire e scolpire i lineamenti.", uso: "Si applica soprattutto sotto gli zigomi, ai lati del naso o lungo la mandibola, sfumando bene i prodotti." },
+    { id: "baking", nome: "Baking", gruppo: "tecniche", icona: "▱", zona: "Viso", tipo: "Tecnica", categorie: ["base-viso", "tecniche"], lookIds: ["sposa:0", "glam:2", "naturale:1"], spiegazione: "Tecnica di fissaggio che prevede di lasciare agire una polvere libera sopra il correttore.", uso: "Si usa per fissare alcune zone, come il contorno occhi; la polvere in eccesso si rimuove con un pennello." }
+  ];
+
+  function apriLookCorrelato(idLook, termine) {
+    const dettaglio = dettaglioLook(idLook);
+    if (!dettaglio) return;
+    const posizioneArtista = artiste.indexOf(dettaglio.artista);
+    ritornoDaGlossarioTermine = { termineId: termine.id, lookId: idLook };
+    mostraRisultato(posizioneArtista, false);
+    requestAnimationFrame(() => focalizzaLook(idLook));
+  }
 
   function inizializzaGlossario() {
     let filtroGlossario = "tutti";
     const normalizza = (testo) => testo.toLocaleLowerCase("it").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const aggiornaFiltri = () => {
+      document.querySelectorAll("[data-glossario-filtro]").forEach((pulsante) => {
+        const attivo = pulsante.dataset.glossarioFiltro === filtroGlossario;
+        pulsante.classList.toggle("attivo", attivo);
+        pulsante.setAttribute("aria-pressed", String(attivo));
+      });
+    };
     function disegnaGlossario() {
       const query = normalizza($("cerca-glossario").value.trim());
       const elenco = terminiGlossario.filter((termine) => {
@@ -1349,27 +1483,59 @@
       });
       const contenitore = $("elenco-glossario");
       contenitore.replaceChildren();
-      elenco.forEach((termine) => {
-        const scheda = document.createElement("article");
-        scheda.className = "glossario-card";
-        const icona = document.createElement("span");
-        icona.className = "glossario-icona";
-        icona.setAttribute("aria-hidden", "true");
-        icona.textContent = termine.icona;
-        const nome = document.createElement("h3");
-        nome.textContent = termine.nome;
-        const spiegazione = document.createElement("p");
-        spiegazione.textContent = termine.spiegazione;
-        const zona = document.createElement("p");
-        const etichettaZona = document.createElement("strong");
-        etichettaZona.textContent = "Zona: ";
-        zona.append(etichettaZona, document.createTextNode(termine.zona + " · " + termine.tipo));
-        const uso = document.createElement("p");
-        const etichettaUso = document.createElement("strong");
-        etichettaUso.textContent = "Quando e perché: ";
-        uso.append(etichettaUso, document.createTextNode(termine.uso));
-        scheda.append(icona, nome, spiegazione, zona, uso);
-        contenitore.appendChild(scheda);
+      gruppiGlossario.forEach((gruppo) => {
+        const vociGruppo = elenco.filter((termine) => termine.gruppo === gruppo.id);
+        if (!vociGruppo.length) return;
+        const intestazione = document.createElement("h3");
+        intestazione.className = "glossario-gruppo";
+        intestazione.textContent = gruppo.nome;
+        contenitore.appendChild(intestazione);
+        vociGruppo.forEach((termine) => {
+          const scheda = document.createElement("article");
+          scheda.className = "glossario-card";
+          scheda.id = "glossario-" + termine.id;
+          scheda.setAttribute("aria-labelledby", "titolo-glossario-" + termine.id);
+          const icona = document.createElement("span");
+          icona.className = "glossario-icona";
+          icona.setAttribute("aria-hidden", "true");
+          icona.textContent = termine.icona;
+          const categoria = document.createElement("span");
+          categoria.className = "glossario-categoria";
+          categoria.textContent = gruppo.nome;
+          const nome = document.createElement("h4");
+          nome.id = "titolo-glossario-" + termine.id;
+          nome.textContent = termine.nome;
+          const spiegazione = document.createElement("p");
+          spiegazione.textContent = termine.spiegazione;
+          const zona = document.createElement("p");
+          const etichettaZona = document.createElement("strong");
+          etichettaZona.textContent = "Zona: ";
+          zona.append(etichettaZona, document.createTextNode(termine.zona + " · " + termine.tipo));
+          const uso = document.createElement("p");
+          const etichettaUso = document.createElement("strong");
+          etichettaUso.textContent = "Quando e perché: ";
+          uso.append(etichettaUso, document.createTextNode(termine.uso));
+          scheda.append(icona, categoria, nome, spiegazione, zona, uso);
+          if (termine.lookIds.length) {
+            const correlati = document.createElement("div");
+            correlati.className = "glossario-look-links";
+            const titoloCorrelati = document.createElement("h4");
+            titoloCorrelati.textContent = "Scopri questi look nei portfolio";
+            correlati.appendChild(titoloCorrelati);
+            termine.lookIds.slice(0, 3).forEach((idLook) => {
+              const dettaglio = dettaglioLook(idLook);
+              if (!dettaglio) return;
+              const apriLook = document.createElement("button");
+              apriLook.type = "button";
+              apriLook.textContent = dettaglio.look[0] + " · " + dettaglio.artista.nome;
+              apriLook.setAttribute("aria-label", "Apri il look " + dettaglio.look[0] + " nel portfolio di " + dettaglio.artista.nome);
+              apriLook.addEventListener("click", () => apriLookCorrelato(idLook, termine));
+              correlati.appendChild(apriLook);
+            });
+            scheda.appendChild(correlati);
+          }
+          contenitore.appendChild(scheda);
+        });
       });
       $("risultati-glossario").textContent = elenco.length === 1 ? "1 voce trovata." : elenco.length + " voci trovate.";
       if (!elenco.length) {
@@ -1379,15 +1545,29 @@
         contenitore.appendChild(vuoto);
       }
     }
+    vaiAlTermineGlossario = (termineId = null, etichettaRitorno = "", azioneRitorno = null) => {
+      $("cerca-glossario").value = "";
+      filtroGlossario = "tutti";
+      aggiornaFiltri();
+      const pulsanteRitorno = $("torna-contesto-glossario");
+      pulsanteRitorno.hidden = typeof azioneRitorno !== "function";
+      pulsanteRitorno.textContent = etichettaRitorno;
+      pulsanteRitorno.onclick = azioneRitorno;
+      disegnaGlossario();
+      mostra("glossario");
+      requestAnimationFrame(() => {
+        const destinazione = termineId ? $("glossario-" + termineId) : $("titolo-glossario");
+        if (!destinazione) return;
+        if (termineId) destinazione.setAttribute("tabindex", "-1");
+        destinazione.focus({ preventScroll: true });
+        destinazione.scrollIntoView({ block: termineId ? "center" : "start" });
+      });
+    };
     $("cerca-glossario").addEventListener("input", disegnaGlossario);
     document.querySelectorAll("[data-glossario-filtro]").forEach((pulsante) => {
       pulsante.addEventListener("click", () => {
         filtroGlossario = pulsante.dataset.glossarioFiltro;
-        document.querySelectorAll("[data-glossario-filtro]").forEach((altro) => {
-          const attivo = altro === pulsante;
-          altro.classList.toggle("attivo", attivo);
-          altro.setAttribute("aria-pressed", String(attivo));
-        });
+        aggiornaFiltri();
         disegnaGlossario();
       });
     });
