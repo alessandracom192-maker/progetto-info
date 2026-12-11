@@ -11,3 +11,4 @@
 - Do not perform refactoring unless explicitly requested.
 - Questo è un progetto per l'università quindi deve essere solo un progetto di vetrina, tutto ciò che ti chiedo deve avere funzionalità mockup o di esempio, non deve essere un progetto reale.
 - Ad ogni richiesta che ti faccio, fammi un riassunto pronto per un'altra eventuale AI per spiegargli il contesto del progetto.
+- Rispetta sempre le regole di accessibilità e di usabilità, anche se il progetto è solo un mockup e di UX 
