@@ -174,8 +174,9 @@
   .profilo { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
   .avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; flex: none; }
   .specialita { font-weight: 700; color: var(--accento); margin: 0; }
-  .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 22px; }
+  .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 720px; margin: 18px auto 22px; }
   .foto { aspect-ratio: 3/4; border-radius: 12px; display: flex; align-items: flex-end; padding: 10px; font-size: .85rem; color: #fff; font-weight: 500; }
+  .griglia img.foto { object-fit: contain; object-position: center; background: var(--sfondo); }
   .seconda { border-top: 1px solid var(--bordo); padding-top: 16px; }
   .nascosto { display: none; }
 
@@ -243,7 +244,7 @@
   .tag { background: var(--bordo); color: var(--testo); border-radius: 14px; padding: 4px 12px; font-size: .85rem; }
 
   /* Comparatore prima/dopo */
-  .comparatore { position: relative; aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; margin: 12px 0; user-select: none; }
+  .comparatore { position: relative; max-width: 420px; aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; margin: 12px auto; user-select: none; }
   .comparatore:focus-within { outline: 3px solid var(--accento); outline-offset: 2px; }
   .istruzioni-comparatore { font-size: .9rem; }
   .strato { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; }
@@ -275,7 +276,7 @@
   .indecisa h2 { font-size: 1.3rem; margin-bottom: 8px; }
   .indecisa button { margin-bottom: 0; }
   .avatar { overflow: hidden; }
-  .strato img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
+  .strato img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
   .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
   img.foto { width: 100%; object-fit: cover; object-position: 50% 30%; display: block; padding: 0; } /* per le foto vere */
   button.indietro { width: auto; background: none; border: 0; padding: 0; margin: 0 0 14px; color: var(--accento); font-weight: 700; }
